@@ -17,6 +17,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
+if ( is_front_page() ) {
+	$front_page = locate_template( 'front-page.php' );
+	if ( $front_page ) {
+		include $front_page;
+		return;
+	}
+}
+
 get_header(); ?>
 
 <?php if ( astra_page_layout() === 'left-sidebar' ) { ?>
